@@ -1,0 +1,7 @@
+# Archivos ocultos del sistema
+.DS_Store
+Thumbs.db
+
+# Carpetas internas del editor / agente
+.gemini/
+.vscode/
