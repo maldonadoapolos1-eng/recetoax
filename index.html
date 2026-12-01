@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Recetoax: recetario digital dedicado a la diversidad y riqueza de la gastronomía de Oaxaca.">
-  <title>Recetoax — Gastronomía de Oaxaca</title>
+  <meta name="description" content="Recetoax: recetario digital de las 8 regiones de Oaxaca con buscador rápido, fotografías y recetas tradicionales paso a paso.">
+  <title>Recetoax — Gastronomía de las 8 Regiones de Oaxaca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -36,9 +39,9 @@
       <nav class="navegacion" id="navegacion-principal" aria-label="Navegación principal">
         <ul class="navegacion__lista">
           <li><a href="#inicio" class="navegacion__enlace navegacion__enlace--activo">Inicio</a></li>
-          <li><a href="#recetas" class="navegacion__enlace">Recetas</a></li>
-          <li><a href="#regiones" class="navegacion__enlace">Regiones</a></li>
-          <li><a href="#ingredientes" class="navegacion__enlace">Ingredientes</a></li>
+          <li><a href="#explorador-regiones" class="navegacion__enlace">8 Regiones</a></li>
+          <li><a href="#catalogo-regiones" class="navegacion__enlace">Recetario</a></li>
+          <li><a href="#patrimonio" class="navegacion__enlace">Patrimonio</a></li>
         </ul>
       </nav>
     </div>
@@ -46,61 +49,133 @@
 
   <main id="inicio">
     <section class="portada" aria-labelledby="titulo-portada">
-      <div class="contenedor portada__rejilla">
-        <div class="portada__texto">
-          <p class="etiqueta-destacada">Cocina tradicional y viva</p>
-          <h1 id="titulo-portada" class="portada__titulo">
-            El color, el aroma y el alma de la <span>gastronomía de Oaxaca</span>
-          </h1>
-          <p class="portada__descripcion">
-            Un espacio dedicado a celebrar recetas tradicionales, ingredientes endémicos y sabores que unen las ocho regiones oaxaqueñas en cada platillo.
-          </p>
+      <div class="contenedor portada__contenido">
+        <p class="etiqueta-destacada">Patrimonio Cultural Inmaterial de la Humanidad</p>
+        <h1 id="titulo-portada" class="portada__titulo">
+          Gastronomía de Oaxaca: <span>sus 8 regiones en un solo recetario</span>
+        </h1>
+        <p class="portada__descripcion">
+          Explora platillos emblemáticos desde los Valles Centrales hasta el Istmo de Tehuantepec. Busca por platillo, ingrediente o región y abre la receta tradicional paso a paso.
+        </p>
 
-          <div class="portada__acciones">
-            <a href="#recetas" class="boton boton--primario">Explorar recetas</a>
-            <a href="#regiones" class="boton boton--secundario">Conocer regiones</a>
-          </div>
+        <div class="buscador-caja" role="search" aria-label="Buscar recetas oaxaqueñas">
+          <label for="input-buscador" class="sr-only">Buscar receta por nombre, ingrediente o región</label>
+          <span class="buscador__icono" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="input-buscador"
+            class="buscador__campo"
+            placeholder="Busca un platillo, ingrediente o región (ej. mole negro, tlayuda, hoja santa, costa)..."
+            autocomplete="off"
+          >
+          <button type="button" id="boton-limpiar-busqueda" class="buscador__limpiar" aria-label="Limpiar búsqueda" hidden>
+            &times;
+          </button>
         </div>
 
-        <aside class="portada__tarjeta" aria-label="Esencia culinaria de Oaxaca">
-          <div class="tarjeta-esencia">
-            <h2 class="tarjeta-esencia__titulo">Ocho regiones, infinitos sabores</h2>
-            <p class="tarjeta-esencia__texto">
-              Del humo del comal al perfume de la hoja santa, cada receta guarda memoria, tierra y color.
-            </p>
-            <ul class="lista-sabores" aria-label="Ingredientes representativos">
-              <li class="pildora pildora--barro">Siete moles</li>
-              <li class="pildora pildora--maiz">Maíz criollo</li>
-              <li class="pildora pildora--bugambilia">Chile chilhuacle</li>
-              <li class="pildora pildora--agave">Hoja santa</li>
-              <li class="pildora pildora--cacao">Cacao y canela</li>
-            </ul>
-          </div>
-        </aside>
+        <div class="sugerencias-busqueda" aria-label="Búsquedas rápidas">
+          <span class="sugerencias__etiqueta">Prueba buscar:</span>
+          <button type="button" class="chip-sugerencia" data-busqueda="mole">Moles</button>
+          <button type="button" class="chip-sugerencia" data-busqueda="tamal">Tamales</button>
+          <button type="button" class="chip-sugerencia" data-busqueda="caldo">Caldos</button>
+          <button type="button" class="chip-sugerencia" data-busqueda="barbacoa">Barbacoa</button>
+          <button type="button" class="chip-sugerencia" data-busqueda="hoja santa">Hoja santa</button>
+          <button type="button" class="chip-sugerencia" data-busqueda="pescado">Pescado</button>
+        </div>
       </div>
     </section>
 
-    <section id="recetas" class="seccion-base" aria-labelledby="titulo-proximamente">
+    <section id="explorador-regiones" class="barra-regiones" aria-label="Filtrar por región de Oaxaca">
       <div class="contenedor">
-        <div class="encabezado-seccion">
-          <p class="encabezado-seccion__prefijo">Recetario en construcción</p>
-          <h2 id="titulo-proximamente" class="encabezado-seccion__titulo">Próximas secciones</h2>
-          <p class="encabezado-seccion__descripcion">
-            Aquí iremos integrando el catálogo de recetas, los filtros por región y categoría, y las fichas detalladas de cada platillo.
-          </p>
+        <div class="barra-regiones__cabecera">
+          <h2 class="barra-regiones__titulo">Explora las 8 regiones</h2>
+          <p id="contador-resultados" class="contador-resultados" aria-live="polite"></p>
         </div>
+        <div id="filtros-regiones" class="filtros-regiones" role="tablist" aria-label="Regiones de Oaxaca"></div>
+      </div>
+    </section>
+
+    <section id="catalogo-regiones" class="catalogo" aria-label="Platillos representativos por región">
+      <div class="contenedor" id="contenedor-regiones"></div>
+    </section>
+
+    <section id="patrimonio" class="patrimonio" aria-labelledby="titulo-patrimonio">
+      <div class="contenedor patrimonio__caja">
+        <p class="encabezado-seccion__prefijo">Identidad y memoria viva</p>
+        <h2 id="titulo-patrimonio" class="encabezado-seccion__titulo">Un mapa vivo de sabores</h2>
+        <p class="patrimonio__texto">
+          La gastronomía oaxaqueña representa un mapa vivo de la geografía, biodiversidad y memoria histórica del sur de México. De la milpa prehispánica a las complejas técnicas virreinales, Oaxaca preserva en sus cocinas un testimonio inestimable de resistencia cultural y riqueza patrimonial.
+        </p>
       </div>
     </section>
   </main>
 
+  <!-- Modal de receta completa -->
+  <div id="modal-receta" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal__fondo" data-cerrar-modal></div>
+    <article class="modal__panel">
+      <button type="button" id="boton-cerrar-modal" class="modal__cerrar" aria-label="Cerrar receta" data-cerrar-modal>
+        &times;
+      </button>
+
+      <div class="modal__cabecera">
+        <div class="modal__imagen-envoltura">
+          <img id="modal-imagen" class="modal__imagen" src="" alt="">
+        </div>
+        <div class="modal__resumen">
+          <div class="modal__etiquetas">
+            <span id="modal-region" class="insignia insignia--region"></span>
+            <span id="modal-categoria" class="insignia insignia--categoria"></span>
+          </div>
+          <h2 id="modal-titulo" class="modal__titulo"></h2>
+          <p id="modal-descripcion" class="modal__descripcion"></p>
+
+          <dl class="modal__datos">
+            <div class="dato-receta">
+              <dt>Tiempo</dt>
+              <dd id="modal-tiempo"></dd>
+            </div>
+            <div class="dato-receta">
+              <dt>Porciones</dt>
+              <dd id="modal-porciones"></dd>
+            </div>
+            <div class="dato-receta">
+              <dt>Dificultad</dt>
+              <dd id="modal-dificultad"></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="modal__cuerpo">
+        <section class="modal__columna" aria-labelledby="subtitulo-ingredientes">
+          <h3 id="subtitulo-ingredientes" class="modal__subtitulo">Ingredientes</h3>
+          <p class="modal__ayuda">Marca los ingredientes conforme los tengas listos:</p>
+          <ul id="modal-ingredientes" class="lista-ingredientes"></ul>
+        </section>
+
+        <section class="modal__columna" aria-labelledby="subtitulo-preparacion">
+          <h3 id="subtitulo-preparacion" class="modal__subtitulo">Preparación paso a paso</h3>
+          <ol id="modal-pasos" class="lista-pasos"></ol>
+        </section>
+      </div>
+    </article>
+  </div>
+
   <footer class="pie">
     <div class="franja-oaxaca" aria-hidden="true"></div>
     <div class="contenedor pie__contenido">
-      <p class="pie__marca">Recetoax — Cocina de Oaxaca</p>
-      <p class="pie__derechos">&copy; <span id="anio-actual"></span> Recetoax. Hecho con HTML, CSS y JavaScript puro.</p>
+      <p class="pie__marca">Recetoax — Gastronomía de las 8 Regiones de Oaxaca</p>
+      <p class="pie__derechos">&copy; <span id="anio-actual"></span> Recetoax. HTML5, CSS3 y JavaScript puro.</p>
     </div>
   </footer>
 
+  <script src="js/recetas.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
